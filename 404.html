@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found - Nick's Video</title>
+<style>
+body{margin:0;display:grid;min-height:100vh;place-content:center;background:#121212;color:white;text-align:center;font:18px system-ui}
+h1{font-size:clamp(48px,10vw,120px);margin:0}
+a{color:#ef5847}
+</style>
+<h1>Error 404</h1>
+<p>This page doesn’t exist.</p>
+<a href="/">Get Back Home</a>
+<script>
+if(location.pathname.startsWith('/nicksvideo/')) document.querySelector('a').href='/nicksvideo/';
+</script>
+</html>
