@@ -147,11 +147,17 @@ function setupViewer() {
   addEventListener('hashchange',sync);
   sync();
 }
-if (motion) {
-  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    entry.target.animate([{opacity:0,translate:'0 48px'},{opacity:1,translate:'0 0'}],{duration:750,easing:'ease-out'});
-    observer.unobserve(entry.target);
-  }));
-  document.querySelectorAll('.tile,.bio img,.still').forEach(el => observer.observe(el));
+// CSS holds images before the first paint. Reveal each only once.
+if (motion && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('revealed');
+      observer.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('.tile,.bio img,.still').forEach(el => {
+    observer.observe(el);
+    el.classList.add('observed');
+  });
 }
