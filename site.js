@@ -17,11 +17,27 @@ addEventListener('keydown', event => {
   if (event.key === 'Escape') toggleMenu(false);
 });
 
-if ($('.intro') && motion && window.lottie) {
-  const intro = $('.intro');
-  intro.replaceChildren();
-  const anim = lottie.loadAnimation({container:intro, renderer:'svg', loop:false, path:'assets/data2.json'});
-  anim.addEventListener('data_failed', () => intro.textContent = 'Post-Production');
+const intro = $('.intro');
+if (intro) {
+  const showTitle = () => {
+    intro.textContent = intro.getAttribute('aria-label');
+    intro.style.visibility = '';
+  };
+  if (motion && window.lottie) {
+    intro.style.visibility = 'hidden';
+    intro.replaceChildren();
+    const anim = lottie.loadAnimation({
+      container:intro, renderer:'svg', loop:false, autoplay:false, path:'assets/data2.json'
+    });
+    anim.addEventListener('DOMLoaded', () => {
+      intro.style.visibility = '';
+      anim.play();
+    });
+    anim.addEventListener('data_failed', showTitle);
+    anim.addEventListener('error', showTitle);
+  } else {
+    showTitle();
+  }
 }
 if (motion && matchMedia('(pointer:fine)').matches) {
   const cursor = document.createElement('div');
